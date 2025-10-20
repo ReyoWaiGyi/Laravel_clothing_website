@@ -60,14 +60,16 @@ return [
 
         'single' => [
             'driver' => 'single',
-            'path' => storage_path('logs/laravel.log'),
+            // OLD: 'path' => storage_path('logs/laravel.log'),
+            'path' => env('LOG_FILE_LOCATION', storage_path('logs/laravel.log')), // <-- Use an ENV variable
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
         ],
 
         'daily' => [
             'driver' => 'daily',
-            'path' => storage_path('logs/laravel.log'),
+            // OLD: 'path' => storage_path('logs/laravel.log'),
+            'path' => env('LOG_FILE_LOCATION', storage_path('logs/laravel.log')), // <-- Use an ENV variable
             'level' => env('LOG_LEVEL', 'debug'),
             'days' => env('LOG_DAILY_DAYS', 14),
             'replace_placeholders' => true,
@@ -89,7 +91,7 @@ return [
             'handler_with' => [
                 'host' => env('PAPERTRAIL_URL'),
                 'port' => env('PAPERTRAIL_PORT'),
-                'connectionString' => 'tls://'.env('PAPERTRAIL_URL').':'.env('PAPERTRAIL_PORT'),
+                'connectionString' => 'tls://' . env('PAPERTRAIL_URL') . ':' . env('PAPERTRAIL_PORT'),
             ],
             'processors' => [PsrLogMessageProcessor::class],
         ],
@@ -124,7 +126,8 @@ return [
         ],
 
         'emergency' => [
-            'path' => storage_path('logs/laravel.log'),
+            // OLD: 'path' => storage_path('logs/laravel.log'),
+            'path' => env('LOG_FILE_LOCATION', storage_path('logs/laravel.log')), // <-- Use an ENV variable
         ],
 
     ],
